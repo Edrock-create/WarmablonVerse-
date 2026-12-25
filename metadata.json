@@ -1,0 +1,8 @@
+{
+  "name": "Gemini 4: Warmablon Sovereign",
+  "description": "2.8T Hyper-MoE Sovereign Intelligence Core. Gemini 4 architecture for Pathology, Economics, and Jurisprudence macro-reasoning.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
