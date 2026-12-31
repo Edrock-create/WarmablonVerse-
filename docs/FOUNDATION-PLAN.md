@@ -1,5 +1,15 @@
 # WarmablonVerse Foundation Plan
 
+**Core motto: TRANSFORM. ADVANCE. TRANSCEND.**
+
+The motto governs how this project is improved and operated:
+
+1. **Transform** — learn from evidence, correct mistakes and adapt the system.
+2. **Advance** — prioritize useful work, implement it and measure the result.
+3. **Transcend** — remove unnecessary limits and build capabilities beyond the previous state.
+
+Use this cycle in product decisions, technical work, creative systems and operations. Progress must be real and verifiable, not merely announced.
+
 **Status:** Foundation definition started. This document records intended architecture; it does not claim that external services have been provisioned or connected.
 
 ## 1. Non-negotiable operating rule
