@@ -4,11 +4,17 @@
 
 WarmablonVerse is the home of its own identity, creative canon, projects and technical systems. External platforms and AI services may be used as tools; their participation does not transfer origin, authorship or ownership.
 
-## Operating principle
+## Core motto
 
-**ALWAYS PROGRESS.**
+# TRANSFORM. ADVANCE. TRANSCEND.
 
-Correct mistakes, simplify complexity, prioritize what matters, implement, measure results and stop when appropriate.
+The three-part operating philosophy:
+
+- **TRANSFORM** — Learn, adapt, correct mistakes and improve understanding.
+- **ADVANCE** — Prioritize what matters, implement ideas and measure real outcomes.
+- **TRANSCEND** — Move beyond previous limits, simplify what holds progress back and create new possibilities.
+
+This is a continuous cycle, not three disconnected slogans. Transformation informs action; action creates advancement; advancement opens the way to transcend previous boundaries.
 
 ## Current application
 
