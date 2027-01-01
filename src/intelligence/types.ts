@@ -48,3 +48,38 @@ export interface JudgmentRecord {
   decision: 'no_recommendation' | 'human_review_required';
   limitations: string[];
 }
+
+export type ObservationReviewStatus = 'supported' | 'supported_with_limits' | 'unverified' | 'outdated' | 'conflicted' | 'out_of_scope';
+
+export interface ObservationRecord {
+  id: string;
+  observerType: 'human' | 'instrument' | 'software' | 'experimental_apparatus' | 'other';
+  target: string;
+  method: string;
+  recordedAt: string;
+  units?: string;
+  calibrationReference?: string;
+  provenance?: string;
+  interpretation?: string;
+  statedConclusion?: string;
+  limitations?: string[];
+  hasIndependentReplication?: boolean;
+  hasConflictingEvidence?: boolean;
+  privacyReviewed?: boolean;
+}
+
+export interface ObservationReview {
+  observationId: string;
+  status: ObservationReviewStatus;
+  findings: string[];
+  requiredFollowUp: string[];
+  reviewedAt: string;
+}
+
+export interface MetaIntelligenceReport {
+  requestId: string;
+  coordinator: 'WMIC';
+  judgment: import('./types').JudgmentRecord;
+  observerReviews: ObservationReview[];
+  humanApprovalRequired: true;
+}
