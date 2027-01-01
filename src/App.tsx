@@ -1,13 +1,15 @@
 import React, { useState } from 'react';
-import { Users } from 'lucide-react';
+import { Brain, Users } from 'lucide-react';
 import { UniverseSimulation } from './components/UniverseSimulation';
 import { TouchControls } from './components/TouchControls';
 import { ComputerBrowser } from './components/ComputerBrowser';
 import { ShopPanel } from './components/ShopPanel';
 import { WorkforceRegistry } from './components/WorkforceRegistry';
+import { IntelligencePanel } from './components/IntelligencePanel';
 
 export default function App() {
   const [registryOpen, setRegistryOpen] = useState(false);
+  const [intelligenceOpen, setIntelligenceOpen] = useState(false);
 
   return (
     <div className="fixed inset-0 w-screen h-screen bg-[#090d16] overflow-hidden select-none touch-none text-slate-100">
@@ -25,20 +27,32 @@ export default function App() {
         </div>
       </header>
 
-      <button
-        type="button"
-        onClick={() => setRegistryOpen(true)}
-        className="fixed right-4 top-[calc(env(safe-area-inset-top)+1rem)] z-50 flex items-center gap-2 rounded-xl border border-cyan-300/25 bg-slate-950/85 px-3 py-2.5 text-xs font-semibold text-cyan-100 shadow-lg backdrop-blur-md hover:bg-cyan-950 sm:right-6 sm:top-6"
-        aria-label="Open Workforce Registry"
-      >
-        <Users size={16} />
-        <span>Workforce Registry</span>
-      </button>
+      <div className="fixed right-4 top-[calc(env(safe-area-inset-top)+1rem)] z-50 flex flex-wrap items-center justify-end gap-2 sm:right-6 sm:top-6">
+        <button
+          type="button"
+          onClick={() => setIntelligenceOpen(true)}
+          className="flex items-center gap-2 rounded-xl border border-cyan-300/25 bg-slate-950/85 px-3 py-2.5 text-xs font-semibold text-cyan-100 shadow-lg backdrop-blur-md hover:bg-cyan-950"
+          aria-label="Open Warmablon Intelligence"
+        >
+          <Brain size={16} />
+          <span>Intelligence Core</span>
+        </button>
+        <button
+          type="button"
+          onClick={() => setRegistryOpen(true)}
+          className="flex items-center gap-2 rounded-xl border border-white/10 bg-slate-950/85 px-3 py-2.5 text-xs font-semibold text-slate-100 shadow-lg backdrop-blur-md hover:bg-slate-800"
+          aria-label="Open Workforce Registry"
+        >
+          <Users size={16} />
+          <span>Workforce Registry</span>
+        </button>
+      </div>
 
       <TouchControls />
       <ComputerBrowser />
       <ShopPanel />
       {registryOpen && <WorkforceRegistry onClose={() => setRegistryOpen(false)} />}
+      {intelligenceOpen && <IntelligencePanel onClose={() => setIntelligenceOpen(false)} />}
     </div>
   );
 }
