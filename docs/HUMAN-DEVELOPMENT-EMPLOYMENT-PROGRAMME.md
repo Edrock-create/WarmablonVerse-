@@ -237,3 +237,20 @@ Disaggregate results responsibly by location, job family, employment type, and o
 The programme coordinates workforce development; it does not itself prove that institutions are operational, that a vacancy is funded, or that a worker has been hired. Each real-world institution remains accountable for its own management, professional obligations, employment decisions, and financial controls.
 
 **Measure success by the quality of people's lives and the services they receive—not by the size of an organisation chart.**
+
+## 14. Legal Authoriser function in the Workforce Registry
+
+The Workforce Registry includes a dedicated **Legal Authorisers** module listing seven authorised AI legal-support roles:
+1. Legal Director / General Counsel.
+2. Corporate & Commercial Lawyer.
+3. Intellectual Property Lawyer.
+4. Employment & Labour Lawyer.
+5. Contracts & Procurement Lawyer.
+6. Technology, AI & Data Protection Lawyer.
+7. Regulatory, Litigation & Dispute Resolution Lawyer.
+
+These are institutional AI support roles, not licensed human practitioners, verified human hires or payroll positions. The module displays each role's mandate and review focus. It does not create an independent legal authority or a live agent execution system.
+
+The agents may research, draft, review, challenge and recommend. The Legal Director coordinates the work; the Warmablon MD or another properly authorised human makes institutional decisions. Qualified practising Zambian counsel must validate matters requiring regulated legal services or formal legal opinions. No agent may independently sign, file, represent, spend funds, transfer rights or bind the institution.
+
+The canonical role register is maintained at `docs/governance/LEGAL-AUTHORISER-AGENTS-REGISTER.md`.
