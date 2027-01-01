@@ -86,4 +86,4 @@ Do not merge directly to the default branch without established review and indep
 
 ## 7. Current status
 
-This plan and its linked architecture specifications are documentation only. Runtime modules, interfaces, UI, tests and integrations remain to be built and verified.
+This plan and its linked architecture specifications remain proposed. An initial source-level foundation has now been added under `src/intelligence/`: WMC operating invariants and request construction, shared evidence/judgment types, and a WEJE evidence-organisation and human-review engine. These modules are an initial deterministic implementation, not autonomous intelligence or external source verification. Further integration, persistence, UI and specialist connections remain future work. Per the current implementation direction, no additional test cycle is being initiated in this change.
