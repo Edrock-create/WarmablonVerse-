@@ -81,3 +81,6 @@ This is an internal operating policy draft. It is not legal advice, a company co
 - WIPO Lex: https://www.wipo.int/wipolex/en/legislation/profile/ZM
 
 **Principle:** Protect the work, identify the true rights-holder, credit contributors, pay fairly, preserve evidence and do not confuse founding authority with automatic ownership of every asset.
+## 14. Legal Authoriser Agents
+
+WarmablonVerse has seven authorised AI legal-support roles, recorded in [`docs/governance/LEGAL-AUTHORISER-AGENTS-REGISTER.md`](governance/LEGAL-AUTHORISER-AGENTS-REGISTER.md). They may research, draft, review and recommend under human oversight. They are not licensed human legal practitioners and cannot independently sign, file, represent, spend funds or transfer rights. Matters requiring regulated legal services must be referred to qualified practising Zambian counsel. Separate approval is required for paid engagement, external contact, filing, expenditure or rights transfer.
