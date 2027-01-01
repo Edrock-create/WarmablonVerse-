@@ -1,8 +1,9 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Brain, Plus, ShieldCheck, Trash2, X } from 'lucide-react';
 import { coordinateIntelligence } from '../intelligence/meta-intelligence-core';
 import { createIntelligenceRequest } from '../intelligence/mind-core';
 import type { EvidenceItem, JudgmentRequest, MetaIntelligenceReport } from '../intelligence/types';
+import { gameStore, type GameSnapshot } from '../store/gameStore';
 
 const STORAGE_KEY = 'warmablonverse.intelligence.records.v1';
 
@@ -25,7 +26,19 @@ export const IntelligencePanel: React.FC<IntelligencePanelProps> = ({ onClose })
   const [polarity, setPolarity] = useState<EvidenceItem['polarity']>('supports');
   const [status, setStatus] = useState<EvidenceItem['status']>('unverified');
   const [records, setRecords] = useState<MetaIntelligenceReport[]>(loadReports);
+  const [snapshot, setSnapshot] = useState<GameSnapshot>(() => gameStore.getSnapshot());
   const [error, setError] = useState('');
+
+  useEffect(() => gameStore.subscribe(() => setSnapshot(gameStore.getSnapshot())), []);
+
+  const importWorldContext = () => {
+    const recentThoughts = snapshot.mind.journal.slice(-5).map(item => item.text).join(' | ');
+    const memorySummary = snapshot.mind.topMemories.slice(0, 5).map(item => item.id + ': ' + item.visits + ' visits').join(', ');
+    setEvidenceText([snapshot.mind.currentThought, recentThoughts, memorySummary ? 'Frequent stations: ' + memorySummary : ''].filter(Boolean).join('\n'));
+    setSource('WarmablonVerse live simulation state: character mind journal and station-memory summary (locally generated game data).');
+    setPolarity('contextual');
+    setStatus('unverified');
+  };
 
   const latest = records[0];
   const save = (next: MetaIntelligenceReport[]) => {
@@ -80,7 +93,7 @@ export const IntelligencePanel: React.FC<IntelligencePanelProps> = ({ onClose })
               <textarea value={question} onChange={e=>setQuestion(e.target.value)} rows={2} placeholder="What are we trying to understand?" className="mb-3 w-full rounded-lg border border-white/10 bg-black/25 p-2 text-sm outline-none focus:border-cyan-400/50"/>
               <label className="mb-1 block text-xs text-slate-400">Hypothesis</label>
               <input value={hypothesis} onChange={e=>setHypothesis(e.target.value)} placeholder="A proposition to examine" className="mb-3 w-full rounded-lg border border-white/10 bg-black/25 p-2 text-sm outline-none focus:border-cyan-400/50"/>
-              <label className="mb-1 block text-xs text-slate-400">Evidence description</label>
+              <div className="mb-1 flex items-center justify-between gap-2"><label className="block text-xs text-slate-400">Evidence description</label><button type="button" onClick={importWorldContext} className="text-[10px] text-cyan-300 hover:text-cyan-100">Import live world context</button></div>
               <textarea value={evidenceText} onChange={e=>setEvidenceText(e.target.value)} rows={3} placeholder="Describe the evidence, not just the conclusion" className="mb-3 w-full rounded-lg border border-white/10 bg-black/25 p-2 text-sm outline-none focus:border-cyan-400/50"/>
               <label className="mb-1 block text-xs text-slate-400">Source / provenance</label>
               <input value={source} onChange={e=>setSource(e.target.value)} placeholder="Where did this information come from?" className="mb-3 w-full rounded-lg border border-white/10 bg-black/25 p-2 text-sm outline-none focus:border-cyan-400/50"/>
@@ -91,6 +104,7 @@ export const IntelligencePanel: React.FC<IntelligencePanelProps> = ({ onClose })
               {error && <p role="alert" className="mb-2 text-xs text-rose-300">{error}</p>}
               <button onClick={createReview} className="w-full rounded-lg bg-cyan-500/20 px-3 py-2 text-sm font-semibold text-cyan-100 hover:bg-cyan-500/30">Run structured review</button>
               <p className="mt-2 text-[10px] leading-relaxed text-slate-500">“Verified” is a reviewer-supplied label; this local engine does not independently verify sources.</p>
+              <p className="mt-2 text-[10px] text-slate-500">Live context: {snapshot.mind.zone} · {snapshot.mind.mood} · {snapshot.mind.journal.length} journal entries</p>
             </div>
             <div className="rounded-xl border border-emerald-400/15 bg-emerald-400/[0.04] p-3 text-xs text-slate-300">
               <div className="mb-1 flex items-center gap-2 font-semibold text-emerald-200"><ShieldCheck size={14}/> Decision boundary</div>
