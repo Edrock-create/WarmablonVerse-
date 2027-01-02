@@ -1,4 +1,4 @@
-import assert from "node:assert/strict";
+import * as assert from "node:assert/strict";
 import { createKnowledgeCore, KNOWLEDGE_CORE_SEED, KnowledgeRegistry } from "../src/knowledge";
 
 const registry = createKnowledgeCore();
