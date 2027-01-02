@@ -21,7 +21,7 @@ export default function App() {
           WarmablonVerse
         </div>
         <div className="mt-1 text-[11px] font-bold uppercase tracking-[0.12em] text-white sm:text-sm">
-          Transform. Advance. Transcend.
+          ALWAYS PROGRESS
         </div>
       </header>
 
