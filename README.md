@@ -91,4 +91,4 @@ npm run lint
 
 See [docs/FOUNDATION-PLAN.md](docs/FOUNDATION-PLAN.md) for the staged, zero-cost infrastructure plan and the items that still require account authorization or domain verification.
 
-See [docs/FOUNDATION-ALIGNMENT-METHODOLOGY-v1.md](docs/FOUNDATION-ALIGNMENT-METHODOLOGY-v1.md) for the adopted repository operating standard, and [docs/FOUNDATION-ALIGNMENT-AUDIT-v1.1.md](docs/FOUNDATION-ALIGNMENT-AUDIT-v1.1.md) for the first application audit.
+See [docs/FOUNDATION-ALIGNMENT-METHODOLOGY-v1.md](docs/FOUNDATION-ALIGNMENT-METHODOLOGY-v1.md) for the adopted repository operating standard, [docs/FOUNDATION-ALIGNMENT-AUDIT-v1.1.md](docs/FOUNDATION-ALIGNMENT-AUDIT-v1.1.md) for the first application audit, and [docs/ECOSYSTEM-ALIGNMENT-REGISTER-v1.md](docs/ECOSYSTEM-ALIGNMENT-REGISTER-v1.md) for the cross-domain canon and evidence register.
