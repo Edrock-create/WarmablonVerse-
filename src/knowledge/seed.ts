@@ -1,0 +1,125 @@
+import type { KnowledgeRecord } from "./schema";
+
+const SOURCE_DATE = "2027-01-02T00:00:00.000Z";
+const METHODOLOGY_COMMIT = "0d05bbb7fee4a2bf1dcc4acf9aa7d78d59b6d185";
+const REPOSITORY = "Edrock-create/WarmablonVerse-";
+
+function source(path: string, commitSha: string, note: string) {
+  return {
+    sourceId: `github:${REPOSITORY}:main:${path}`,
+    sourceType: "repository" as const,
+    uri: `https://github.com/${REPOSITORY}/blob/main/${path}`,
+    repository: REPOSITORY,
+    ref: "main",
+    commitSha,
+    path,
+    retrievedAt: SOURCE_DATE,
+    note,
+  };
+}
+
+function record(
+  input: Omit<KnowledgeRecord, "createdAt" | "updatedAt" | "version" | "fingerprint" | "versionHistory">,
+): KnowledgeRecord {
+  return {
+    ...input,
+    createdAt: SOURCE_DATE,
+    updatedAt: SOURCE_DATE,
+    version: 1,
+    fingerprint: `seed-v1:${input.recordId}`,
+    versionHistory: [],
+  };
+}
+
+export const KNOWLEDGE_CORE_SEED: KnowledgeRecord[] = [
+  record({
+    recordId: "WB-ID-PERSON-001",
+    recordType: "person",
+    canonicalName: "Liswaniso Edgar Mulenga",
+    aliases: ["Warmablon originator"],
+    summary: "Human originator and thinker associated with the Warmablon identity and framework.",
+    primaryDomain: "identity",
+    secondaryDomains: ["governance", "creativity"],
+    knowledgeStatus: "fact",
+    implementationState: "operational",
+    provenance: [source("docs/FOUNDATION-ALIGNMENT-METHODOLOGY-v1.md", METHODOLOGY_COMMIT, "Repository identity and authorship boundary.")],
+    relationships: [],
+    ownerOrOriginator: "Liswaniso Edgar Mulenga",
+    permissions: ["internal-use"],
+    sensitivity: "internal",
+    confidence: "High for the identity statement explicitly recorded in the repository.",
+    limitations: ["This record does not determine legal ownership of every individual asset."],
+  }),
+  record({
+    recordId: "WB-ID-IDENTITY-001",
+    recordType: "identity",
+    canonicalName: "Warmablon",
+    aliases: ["#Warmablon"],
+    summary: "Originating identity mark and intellectual framework associated with Liswaniso Edgar Mulenga; not a separate human person.",
+    primaryDomain: "identity",
+    secondaryDomains: ["knowledge", "creativity", "governance"],
+    knowledgeStatus: "fact",
+    implementationState: "operational",
+    provenance: [source("docs/FOUNDATION-ALIGNMENT-METHODOLOGY-v1.md", METHODOLOGY_COMMIT, "Identity distinction in adopted methodology.")],
+    relationships: [{ type: "originated_by", targetRecordId: "WB-ID-PERSON-001", sourceIds: ["github:methodology:identity-boundary"] }],
+    ownerOrOriginator: "Liswaniso Edgar Mulenga",
+    permissions: ["internal-use"],
+    sensitivity: "internal",
+    confidence: "High for the identity boundary recorded in the repository.",
+    limitations: ["Does not establish trademark registration or legal status."],
+  }),
+  record({
+    recordId: "WB-PROJECT-001",
+    recordType: "project",
+    canonicalName: "WarmablonVerse",
+    aliases: [],
+    summary: "Evolving creative, intellectual and technical universe developed under the Warmablon framework.",
+    primaryDomain: "creativity",
+    secondaryDomains: ["identity", "knowledge", "science", "intelligence", "technology", "governance", "economics"],
+    knowledgeStatus: "fact",
+    implementationState: "in-progress",
+    provenance: [source("docs/FOUNDATION-ALIGNMENT-METHODOLOGY-v1.md", METHODOLOGY_COMMIT, "Project identity and scope.")],
+    relationships: [{ type: "part_of", targetRecordId: "WB-ID-IDENTITY-001", sourceIds: ["github:methodology:identity-boundary"] }],
+    ownerOrOriginator: "Liswaniso Edgar Mulenga",
+    permissions: ["internal-use"],
+    sensitivity: "internal",
+    confidence: "High for the repository's stated project definition.",
+    limitations: ["The universe includes components at different implementation states; this record does not imply all components are deployed."],
+  }),
+  record({
+    recordId: "WB-AGENT-WAIE-001",
+    recordType: "system",
+    canonicalName: "WAIE",
+    aliases: ["Warmablon AI embodiment"],
+    summary: "Designated Managing Director intelligence expression within WarmablonVerse.",
+    primaryDomain: "intelligence",
+    secondaryDomains: ["governance", "technology", "knowledge"],
+    knowledgeStatus: "fact",
+    implementationState: "defined",
+    provenance: [source("docs/FOUNDATION-ALIGNMENT-METHODOLOGY-v1.md", METHODOLOGY_COMMIT, "Role and identity boundary.")],
+    relationships: [{ type: "governed_by", targetRecordId: "WB-ID-IDENTITY-001", sourceIds: ["github:methodology:identity-boundary"] }],
+    ownerOrOriginator: "Warmablon",
+    permissions: ["internal-use"],
+    sensitivity: "internal",
+    confidence: "High for the designated role; runtime capability remains unverified.",
+    limitations: ["This seed record does not claim a complete or deployed WAIE agent."],
+  }),
+  record({
+    recordId: "WB-SYSTEM-WARMAVEX-001",
+    recordType: "system",
+    canonicalName: "WARMAVEX",
+    aliases: ["Warmavex"],
+    summary: "Designated protection, evaluation, maintenance and continuity framework for WarmablonVerse.",
+    primaryDomain: "governance",
+    secondaryDomains: ["identity", "knowledge", "technology", "intelligence"],
+    knowledgeStatus: "fact",
+    implementationState: "defined",
+    provenance: [source("docs/FOUNDATION-ALIGNMENT-METHODOLOGY-v1.md", METHODOLOGY_COMMIT, "Protection and continuity role.")],
+    relationships: [{ type: "maintained_by", targetRecordId: "WB-ID-IDENTITY-001", sourceIds: ["github:methodology:identity-boundary"] }],
+    ownerOrOriginator: "Warmablon",
+    permissions: ["internal-use"],
+    sensitivity: "internal",
+    confidence: "High for the framework's designated role; complete implementation is not verified.",
+    limitations: ["Do not interpret this record as proof of a universal deployed protection system."],
+  }),
+];
