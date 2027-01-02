@@ -1,8 +1,8 @@
 # Warmablon Foundation Alignment and Operating Methodology
 
 **Document ID:** WARMABLON-FOUNDATION-001  
-**Version:** 1.0.0  
-**Status:** Proposed operating standard; implementation in review  
+**Version:** 1.0.1  
+**Status:** Adopted repository operating standard; application across the full WarmablonVerse ecosystem is in progress  
 **Created:** 2027-01-02  
 **Principle:** ALWAYS PROGRESS
 
@@ -95,7 +95,6 @@ If a gate is not applicable, document the reason rather than silently marking it
 ## 7. Problem-resolution method
 
 For each problem, record:
-
 - Problem statement and affected parties.
 - Evidence and observed impact.
 - Root-cause hypotheses, clearly labelled.
@@ -168,7 +167,6 @@ Preserve prior decisions and versions. Corrections should supersede inaccurate s
 ## 12. Adoption checklist
 
 A project adopting this standard should be able to answer:
-
 - What is the subject and its purpose?
 - Which identities and components are involved?
 - What is known, assumed, hypothesised, interpreted, or unknown?
@@ -185,3 +183,4 @@ A project adopting this standard should be able to answer:
 | Version | Date | Change |
 |---|---|---|
 | 1.0.0 | 2027-01-02 | Establishes the foundation alignment, knowledge classification, methodology, domain taxonomy, integrity gates, problem-resolution record, implementation states, and continuity rules. |
+| 1.0.1 | 2027-01-02 | Records adoption of the standard after PR #8 merged; clarifies that ecosystem-wide application remains in progress. |
