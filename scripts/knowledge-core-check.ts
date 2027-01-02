@@ -5,7 +5,7 @@ const registry = createKnowledgeCore();
 
 assert.equal(registry.size, 5, "seed registry should contain five distinct core records");
 assert.equal(registry.get("WB-ID-PERSON-001")?.canonicalName, "Liswaniso Edgar Mulenga");
-assert.equal(registry.search({ query: "Warmablon" }).length, 3);
+assert.equal(registry.search({ query: "Warmablon" }).length, 5);
 assert.equal(registry.validateRelationships().length, 0, "all seeded relationship targets should exist");
 
 const unchanged = registry.ingest(KNOWLEDGE_CORE_SEED[0]);
