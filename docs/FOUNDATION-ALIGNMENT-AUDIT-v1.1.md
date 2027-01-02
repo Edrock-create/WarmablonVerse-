@@ -21,7 +21,7 @@ The audit is limited to repository material inspected for this change. It does n
 | A-001 | Governing motto conflict | README, Foundation Plan, Human Development Programme and application header used “Transform. Advance. Transcend.” | Set ALWAYS PROGRESS as governing principle; preserve the three terms only as a subordinate action cycle | Corrected in this branch |
 | A-002 | Stale adoption status | Methodology v1.0 said “Proposed operating standard; implementation in review” after PR #8 had merged | Record adoption as repository operating standard; keep ecosystem-wide application marked in progress | Corrected in this branch |
 | A-003 | Incomplete application inventory | README listed four interface components; App.tsx also mounts WorkforceRegistry | Update inventory and avoid implying source presence proves production readiness | Corrected in this branch |
-| A-004 | Demo data could be mistaken for real records | WorkforceRegistry contains seeded sample institutions, sample positions and “Demo Worker” records, including example operating statuses | Treat seed records as demonstration data only; never cite them as proof of real institutions, vacancies, employment or service operations | Recorded; UI labelling still requires a dedicated follow-up |
+| A-004 | Demo data provenance must survive export | WorkforceRegistry already displays “Prototype · Local data” and warns that its seed records are illustrative; CSV exports previously omitted a provenance field | Preserve the existing prototype warnings and add an explicit unverified-local-data marker to every exported row | Corrected in this branch |
 | A-005 | External service state can become stale | Foundation Plan contains prior observations about Vercel, DNS, collaboration and data providers | Mark provider states as recorded observations requiring re-verification before action or public claims | Corrected in this branch |
 | A-006 | Verification gap | package scripts provide build and TypeScript check; no test script is declared | Run build/type-check separately and record results; do not claim test coverage or runtime verification from source inspection | Pending verification |
 
@@ -64,7 +64,7 @@ The following checks remain necessary after this documentation alignment:
 
 1. Run `npm run lint` (TypeScript no-emit check).
 2. Run `npm run build`.
-3. Inspect and test WorkforceRegistry persistence, validation, privacy and sample-data labelling.
+3. Test WorkforceRegistry persistence and validation; confirm the prototype warnings and CSV provenance marker remain visible and accurate.
 4. Verify the deployed application URL and current production status.
 5. Recheck external provider authorizations and zero-cost terms before relying on integrations.
 6. Continue the canon and framework inventory beyond this repository, using the same evidence and state classifications.
