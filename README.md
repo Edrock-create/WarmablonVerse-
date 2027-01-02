@@ -4,17 +4,17 @@
 
 WarmablonVerse is the home of its own identity, creative canon, projects and technical systems. External platforms and AI services may be used as tools; their participation does not transfer origin, authorship or ownership.
 
-## Core motto
+## Governing principle
 
-# TRANSFORM. ADVANCE. TRANSCEND.
+# ALWAYS PROGRESS
 
-The three-part operating philosophy:
+Progress means correcting mistakes, improving understanding, simplifying unnecessary complexity, prioritising what matters, implementing ideas, measuring results, and knowing when to stop.
 
-- **TRANSFORM** — Learn, adapt, correct mistakes and improve understanding.
-- **ADVANCE** — Prioritize what matters, implement ideas and measure real outcomes.
-- **TRANSCEND** — Move beyond previous limits, simplify what holds progress back and create new possibilities.
+The phrases **Transform. Advance. Transcend.** remain a supporting action cycle, not a separate or competing governing motto:
 
-This is a continuous cycle, not three disconnected slogans. Transformation informs action; action creates advancement; advancement opens the way to transcend previous boundaries.
+- **Transform** — learn from evidence, correct errors and adapt.
+- **Advance** — prioritise, implement and measure useful work.
+- **Transcend** — remove obsolete limits and create better possibilities.
 
 ## Current application
 
@@ -24,8 +24,11 @@ This repository contains a React + TypeScript + Vite application. The current in
 - `TouchControls`
 - `ComputerBrowser`
 - `ShopPanel`
+- `WorkforceRegistry`
 
-The application uses React, Three.js / React Three Fiber, Tailwind CSS and Lucide icons. Its current source should be inspected before major architectural changes.
+Supporting source modules include character cognition, design-quality workflows, room/world simulation, physics, weather, audio and application state. Source presence does not by itself prove runtime correctness or production readiness.
+
+The application uses React, Three.js / React Three Fiber, Tailwind CSS and Lucide icons. Inspect and test the current source before major architectural changes.
 
 ## Free-first infrastructure policy
 
@@ -87,3 +90,5 @@ npm run lint
 ## Foundation roadmap
 
 See [docs/FOUNDATION-PLAN.md](docs/FOUNDATION-PLAN.md) for the staged, zero-cost infrastructure plan and the items that still require account authorization or domain verification.
+
+See [docs/FOUNDATION-ALIGNMENT-METHODOLOGY-v1.md](docs/FOUNDATION-ALIGNMENT-METHODOLOGY-v1.md) for the adopted repository operating standard, and [docs/FOUNDATION-ALIGNMENT-AUDIT-v1.1.md](docs/FOUNDATION-ALIGNMENT-AUDIT-v1.1.md) for the first application audit.

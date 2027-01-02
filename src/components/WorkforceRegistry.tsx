@@ -194,8 +194,8 @@ export function WorkforceRegistry({ onClose }: { onClose: () => void }) {
   const exportCsv = () => {
     const rows = active === 'overview' || active === 'recruitment' ? data.positions : data[active as Collection];
     if (!rows.length) { setNotice('There are no records in this section to export.'); return; }
-    const columns = Array.from(new Set(rows.flatMap(row => Object.keys(row))));
-    const csv = [columns.join(','), ...rows.map(row => columns.map(column => '"' + String(row[column] ?? '').replace(/"/g, '""') + '"').join(','))].join('\n');
+    const columns = Array.from(new Set([...rows.flatMap(row => Object.keys(row)), 'record_provenance']));
+    const csv = [columns.join(','), ...rows.map(row => columns.map(column => '"' + String(column === 'record_provenance' ? 'LOCAL_BROWSER_DATA_NOT_VERIFIED' : row[column] ?? '').replace(/"/g, '""') + '"').join(','))].join('\n');
     const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
     const url = URL.createObjectURL(blob);
     const anchor = document.createElement('a');
@@ -269,7 +269,7 @@ export function WorkforceRegistry({ onClose }: { onClose: () => void }) {
         <p className="mt-3 text-[11px] text-slate-500">Showing {visibleRows.length} of {activeRows.length} records · Stored in this browser only.</p>
       </section>}
 
-      <footer className="mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-4 text-[11px] text-slate-500"><span>TRANSFORM. ADVANCE. TRANSCEND.</span><span>Human-centred · Privacy-first · Evidence-led</span></footer>
+      <footer className="mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-4 text-[11px] text-slate-500"><span>ALWAYS PROGRESS</span><span>Human-centred · Privacy-first · Evidence-led</span></footer>
       {notice && <div className="fixed bottom-4 left-1/2 z-[70] w-[min(92vw,620px)] -translate-x-1/2 rounded-xl border border-white/10 bg-slate-900/95 px-4 py-3 text-xs text-slate-300 shadow-xl">{notice}<button onClick={() => setNotice('')} className="ml-3 text-cyan-300">Dismiss</button></div>}
       {form && <RecordForm collection={form} onClose={() => setForm(null)} onSave={values => addRecord(form, values)}/>}
     </div>

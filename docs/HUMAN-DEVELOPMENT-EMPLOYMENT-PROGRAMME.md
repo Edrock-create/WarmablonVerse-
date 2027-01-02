@@ -1,7 +1,8 @@
 # Warmablon Human Development & Employment Programme
 
 **Status:** Working institutional blueprint  
-**Principle:** Transform. Advance. Transcend.  
+**Governing principle:** ALWAYS PROGRESS  
+**Supporting action cycle:** Transform. Advance. Transcend. (a practical cycle, not a competing motto)  
 **Purpose:** Update Warmablon's departments and institutional workforce so that development creates meaningful human employment, fair livelihoods, skills, and stronger communities.
 
 ## 1. Founding direction
