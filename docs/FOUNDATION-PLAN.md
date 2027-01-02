@@ -1,16 +1,17 @@
 # WarmablonVerse Foundation Plan
 
-**Core motto: TRANSFORM. ADVANCE. TRANSCEND.**
+**Governing principle: ALWAYS PROGRESS**
 
-The motto governs how this project is improved and operated:
+Progress means correcting mistakes, improving understanding, simplifying unnecessary complexity, prioritising what matters, implementing ideas, measuring results, and knowing when to stop.
 
+**Supporting action cycle:** Transform. Advance. Transcend. This is a practical sequence within ALWAYS PROGRESS, not a competing motto:
 1. **Transform** — learn from evidence, correct mistakes and adapt the system.
-2. **Advance** — prioritize useful work, implement it and measure the result.
-3. **Transcend** — remove unnecessary limits and build capabilities beyond the previous state.
+2. **Advance** — prioritise useful work, implement it and measure the result.
+3. **Transcend** — remove obsolete limits and build better capabilities.
 
-Use this cycle in product decisions, technical work, creative systems and operations. Progress must be real and verifiable, not merely announced.
+Progress must be real and verifiable, not merely announced.
 
-**Status:** Foundation definition started. This document records intended architecture; it does not claim that external services have been provisioned or connected.
+**Status:** Foundation definition in progress. This document records intended architecture and previously observed service states; it does not claim that external services are currently provisioned, connected or operational. Recheck time-sensitive provider status before relying on it.
 
 ## 1. Non-negotiable operating rule
 
@@ -18,10 +19,10 @@ Use this cycle in product decisions, technical work, creative systems and operat
 
 ## 2. Proposed architecture
 
-| Layer | Preferred free-tier service | Current state |
+| Layer | Preferred free-tier service | Recorded state (must be reverified) |
 |---|---|---|
 | Source control | GitHub | Connected account can access this repository |
-| Web application | Existing Vercel Hobby project `warmablonverse-os` | Existing project and a READY deployment were found |
+| Web application | Existing Vercel Hobby project `warmablonverse-os` | Existing project and a READY deployment were previously found |
 | DNS | Cloudflare Free | Not connected or verified |
 | Database/auth | Supabase Free | Not provisioned for this foundation |
 | Team collaboration | Slack Free | Not connected |
@@ -44,11 +45,11 @@ Owning a domain does not itself create email mailboxes. Custom-domain email must
 
 ## 4. Vercel status
 
-An existing Vercel project named `warmablonverse-os` was found under the connected Vercel team. Its project record lists:
+An existing Vercel project named `warmablonverse-os` was previously found under the connected Vercel team. Its project record listed:
 - `warmablonverse-os.vercel.app`
 - `warmablonverse-os-edrock-creates-projects.vercel.app`
 
-A production deployment record reports READY. The project record also reports `live: false`; therefore, confirm the public URL and current serving status before treating it as the active production home.
+A production deployment record previously reported READY. The project record also reported `live: false`; therefore, confirm the public URL and current serving status before treating it as the active production home.
 
 Do not attach `warmablon.com` until DNS ownership and existing records are checked.
 
@@ -84,4 +85,4 @@ Use free plans only. Platform signup, workspace creation and account authorizati
 
 ## 8. Evidence versus intention
 
-A row in this plan is an intention, not proof of a live account. Record each service as **planned**, **created**, **authorized**, **configured**, or **verified**. Do not skip states.
+A row in this plan is an intention or a dated observation, not proof of a live account. Record each service as **planned**, **created**, **authorized**, **configured**, or **verified**, with an evidence date. Do not skip states.
