@@ -186,20 +186,22 @@ Any future payment, financial or investment capability must distinguish internal
 
 ## 9. Technical project and repository map
 
-The following items have been referenced in prior project work. Only `Edrock-create/WarmablonVerse-` was inspected directly for this register. Other repositories and local systems require fresh inspection before their status can be upgraded.
+The linked GitHub account was used to inspect repository metadata, default-branch trees and selected files. Repository names and descriptions are not sufficient proof of capability. Private repositories remain separate records from public repositories.
 
-| Project / repository | Known purpose | Current evidence state |
+| Project / repository | Observed contents and purpose | Evidence state |
 |---|---|---|
-| `Edrock-create/WarmablonVerse-` | Main WarmablonVerse React + TypeScript + Vite application and canon documentation | Repository inspected; PR #8 and PR #9 merged; PR #7 remains open |
-| `WMCCB` | Warmablon Machine Cyber Core Beats | Previously reported empty; current contents not rechecked |
-| `WARMABLON-NDINE-CHE` | Private repository referenced in earlier ecosystem work | Not inspected in this audit |
-| `Warmablon-EA-Machine` | Expert-advisor machine project | Not inspected in this audit |
-| `WAIE` | Managing Director intelligence expression and native mind development | Prior work referenced; repository state not rechecked |
-| `warmablon-vault-transfer-core` | Vault/transfer project | Not inspected in this audit |
-| `warmablon-core-ledger` | Core ledger project | Not inspected in this audit |
-| Warmablon Host | Local host/node and reporting architecture | Prior local-runtime report; current health not rechecked |
+| `Edrock-create/WarmablonVerse-` | React + TypeScript + Vite WarmablonVerse application, 3D simulation, CharacterMind, design QA, workforce prototype and foundation documents | Main repository inspected; PR #8 and PR #9 merged; PR #7 remains open |
+| `Edrock-create/WARMABLON-NDINE-CHE` (private) | Separate React + Vite application with overlapping simulation, character and room modules; its package manifest has the same blob as WarmablonVerse-, but its App composition differs and its tree has no README or docs | Parallel codebase confirmed; canonical relationship and intended ownership boundary not documented |
+| `Edrock-create/Warmablon-Autonomous-Intelligence-Engine` (private) | Repository contains only `.gitignore` and `README.md`. README describes a planned modular Python agent architecture and calls v0.1 a functioning-agent target | Mission/architecture documented; no Python implementation files found in the inspected default-branch tree |
+| `Edrock-create/Warmablon-EA-Machine` | MQL5 Expert Advisor source, development/reliability/workforce docs, Python safety-contract tests and GitHub Actions workflow | Source and CI inspected; nine safety-check workflow runs recorded as successful; MQL5 compilation and strategy validation remain unverified |
+| `Edrock-create/warmablon-vault-transfer-core` | Small repository with README and manual GitHub Actions workflow for Dropbox download, SHA-256 verification, AWS OIDC, versioned S3 upload and independent S3 re-download/hash verification | One workflow run completed all steps successfully; a later run failed at source download before AWS credentials/upload. Do not claim uninterrupted operation |
+| `Edrock-create/warmablon-core-ledger` | React/Firebase application, Firestore rules, Firebase auth connector and a `sovereign-core.ts` module | Code inspected; contains prototype/symbolic authorization logic that must not be treated as a real identity, security or financial ledger |
+| `edrock140/warmablon-core-ledger` | Separate repository with the same name under a different owner and a substantially different repository size/tree | Distinct repository; connected account has read access only. Do not merge or assume it is a mirror without provenance |
+| `Edrock-create/WMCCB` | Repository metadata reports size 0; recursive tree contains no project files | Empty repository at inspection time; marketplace/AI beat-generation concept remains unimplemented here |
 
-### 9.1 Direct source evidence in this repository
+Other repositories and local systems mentioned in prior work remain to be inspected. Search did not find a repository named Warmavex or Warmablon Host under the connected account's Warmablon repository search.
+
+### 9.1 Direct source evidence in WarmablonVerse-
 
 | Source component | Observed implementation | Correct interpretation |
 |---|---|---|
@@ -212,7 +214,21 @@ The following items have been referenced in prior project work. Only `Edrock-cre
 | `src/audio/voiceEngine.ts` and `soundEngine.ts` | Local voice/audio engine modules | Software audio behaviour; not independent AI identity or consciousness |
 | `src/world`, `src/physics`, `src/components/world`, `src/components/room` | Room layout, collision, textures, physics and environment modules | Simulation and rendering systems; acceptance tests remain required |
 
-### 9.2 Prototype data controls
+### 9.2 Cross-repository findings and risk boundaries
+
+**WAIE — implementation gap.** The private WAIE repository's current default branch contains only `README.md` and `.gitignore`. Its README defines an agent core, Python runtime, task manager, tool registry, knowledge/memory, security, integrations, testing and monitoring, and describes a functioning Python agent as the v0.1 target. No Python source, tests or runtime entry point were present in the inspected tree. Therefore WAIE's mission and architecture are documented, but a functioning Python agent is not evidenced by this repository snapshot. Earlier reports of a WAIE Native Mind Core or SQLite ingestion must be traced to their actual repository/commit before being called implemented or verified.
+
+**Warmablon EA Machine — constrained prototype.** The inspected MQL5 source is version 0.2.1 and defaults `EnableTrading=false`; the per-trade risk input is 0.25%, with a daily loss threshold and fail-closed entry guard. Python safety-contract tests cover selected source patterns and the recorded GitHub Actions runs succeeded. Those tests do not compile MQL5, prove broker compatibility, validate profitability, or establish live-trading safety. The repository's own reliability register correctly keeps MetaEditor compilation, Strategy Tester evaluation, demo forward testing and independent risk review as release gates. Live trading remains disabled until all gates and explicit owner approval are satisfied.
+
+**Warmablon Vault — one verified artifact run, not a universal guarantee.** The manual workflow validates a Dropbox HTTPS source and expected SHA-256, downloads the asset, assumes an AWS role through GitHub OIDC, uploads a versioned S3 object, then downloads that exact version and compares hashes. One recorded run completed every step successfully. A later run on the same workflow failed at the Dropbox source-download step, before AWS authentication and upload. The evidence supports a successful integrity-verified backup for one run and an intermittent source-download failure; it does not prove every asset, restore scenario or future run will succeed.
+
+**Warmablon Core Ledger — do not use prototype authorization as security.** The inspected `sovereign-core.ts` contains symbolic frequency/attestation language and several stub behaviours: an identifier is derived directly from a supplied NRC string; spending authorization returns a fixed success-shaped result rather than validating and recording a transaction; integrity checks rely on fixed equality conditions; and a function reports watcher bypass as active. These are not cryptographic identity proofs, access controls, payment authorization or a financial ledger. Deriving stable identifiers from NRC data creates unnecessary exposure of sensitive identity information. Keep this module out of real identity, access-control, payment or financial workflows until redesigned with privacy-preserving identifiers, standard cryptographic authentication, server-side authorization, auditable transaction records and independent security review. The Firestore rules do default-deny access, but their administrator check is tied to a fixed email address and should be replaced by a properly managed privileged role/claim before production use.
+
+**Parallel app repositories.** WARMABLON-NDINE-CHE and WarmablonVerse- contain overlapping app modules and an identical package-manifest blob, but have different repository histories and App compositions. No authoritative source-of-truth or synchronization rule was found. Keep them separate until the Founder establishes whether one is an archive, variant, prototype or active parallel branch.
+
+**Same-name Core Ledger repositories.** `Edrock-create/warmablon-core-ledger` and `edrock140/warmablon-core-ledger` are separate repositories under different owners. Preserve owner, repository ID, branch and commit provenance in all future references.
+
+### 9.3 Prototype data controls
 
 The Workforce Registry includes seeded sample institutions, departments, positions, workers, leave and shift records. Names such as “Mongu Community Health Centre”, “Bulozi Skills & Technical Institute”, “Warmablon Digital Services”, and “Demo Worker A/B/C” are example records in the prototype. Their presence is not evidence of actual institutional registration, employment, vacancies, funding or operations.
 
@@ -230,8 +246,13 @@ The registry's CSV export adds `record_provenance=LOCAL_BROWSER_DATA_NOT_VERIFIE
 | E-006 | PR #7 contains the three artist records but is not merged | Review its branch and merge separately; do not claim the records are on main |
 | E-007 | Governance map is recorded in canon but has not been checked against legal instruments or operational institutions | Preserve as WarmablonVerse architecture; conduct external legal verification only if real-world establishment is proposed |
 | E-008 | Economic concepts are not connected to verified payment, accounting or regulated financial infrastructure | Keep SVD experimental and WGFI strategic until lawful operating requirements are met |
-| E-009 | Other repositories and local systems were not inspected | Index each repository and artifact with source, branch, commit, owner and status |
-| E-010 | Application build/type-check and automated tests were not run as part of this audit | Run `npm run lint` and `npm run build`; add meaningful tests before claiming verification |
+| E-009 | Other repositories and local systems were only partially inspected | Continue the repository inventory and index each artifact with owner, visibility, branch, commit, evidence and status; resolve the two same-name Core Ledger repositories and the parallel app relationship |
+| E-010 | WarmablonVerse- build/type-check and automated tests were not run as part of this audit | Run `npm run lint` and `npm run build`; add meaningful tests before claiming verification |
+| E-011 | WAIE README describes a functioning v0.1 agent, but the inspected repository has no implementation files | Recover or create the actual WAIE implementation under the existing core-continuity rules; update README status to match evidence |
+| E-012 | Core Ledger contains stubbed identity/spending authorization and watcher-bypass claims | Block real-world use of those paths; redesign with privacy-preserving identity, standard cryptographic authorization, server-side checks and audited ledger operations |
+| E-013 | Vault workflow has both a successful integrity run and a later source-download failure | Diagnose source-download reliability and test restore/recovery across multiple assets; do not claim universal backup reliability |
+| E-014 | Warmablon EA safety CI passes but does not compile or backtest MQL5 | Keep live trading disabled until documented compile, broker, out-of-sample, forward-demo and independent-risk gates pass |
+| E-015 | Parallel WarmablonVerse-/WARMABLON-NDINE-CHE apps have overlapping code but no source-of-truth rule | Founder-approved canonical repository and synchronization/archival policy required |
 
 ## 11. Operating decisions for future alignment work
 
@@ -260,3 +281,4 @@ The registry's CSV export adds `record_provenance=LOCAL_BROWSER_DATA_NOT_VERIFIE
 | Version | Date | Change |
 |---|---|---|
 | 1.0.0 | 2027-01-02 | First cross-domain ecosystem register; records identity continuity, 37-structure institutional map, WARMAVEX and WAIE boundaries, artist identities, creative/philosophical terms, economic concepts, project inventory, direct repository evidence and unresolved gaps. |
+| 1.0.1 | 2027-01-02 | Expands repository inspection to WAIE, Warmablon EA Machine, Warmablon Vault, Core Ledger and WARMABLON-NDINE-CHE; records verified and failed workflow evidence, security/authorization stubs, duplicate repository ownership and implementation gaps. |
