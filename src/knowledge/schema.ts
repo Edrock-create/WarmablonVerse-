@@ -101,6 +101,18 @@ const nonEmpty = (value: unknown): value is string =>
 
 export function validateKnowledgeRecord(record: KnowledgeRecord): ValidationIssue[] {
   const issues: ValidationIssue[] = [];
+  const inSet = (value: string, allowed: readonly string[]) => allowed.includes(value);
+  if (!inSet(record.recordType, RECORD_TYPES)) issues.push({ path: "recordType", message: "Unsupported record type." });
+  if (!inSet(record.knowledgeStatus, KNOWLEDGE_STATUSES)) issues.push({ path: "knowledgeStatus", message: "Unsupported knowledge status." });
+  if (!inSet(record.implementationState, IMPLEMENTATION_STATES)) issues.push({ path: "implementationState", message: "Unsupported implementation state." });
+  if (!inSet(record.primaryDomain, FOUNDATION_DOMAINS)) issues.push({ path: "primaryDomain", message: "Unsupported primary domain." });
+  if (!inSet(record.sensitivity, SENSITIVITY_LEVELS)) issues.push({ path: "sensitivity", message: "Unsupported sensitivity level." });
+  record.secondaryDomains.forEach((domain, index) => {
+    if (!inSet(domain, FOUNDATION_DOMAINS)) issues.push({ path: `secondaryDomains[${index}]`, message: "Unsupported domain." });
+  });
+  record.relationships.forEach((relationship, index) => {
+    if (!inSet(relationship.type, RELATIONSHIP_TYPES)) issues.push({ path: `relationships[${index}].type`, message: "Unsupported relationship type." });
+  });
   const required: Array<[string, unknown]> = [
     ["recordId", record.recordId],
     ["canonicalName", record.canonicalName],
